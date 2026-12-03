@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Detalle del participante{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Detalle del participante</h1>
+
+    <div class="card">
+        <div class="card-body">
+
+            <p>
+                <strong>Nombre:</strong>
+                {{ participante.nombre }}
+            </p>
+
+            <p>
+                <strong>Apellido:</strong>
+                {{ participante.apellido }}
+            </p>
+
+            <p>
+                <strong>Cédula:</strong>
+                {{ participante.cedula }}
+            </p>
+
+            <p>
+                <strong>Fecha de nacimiento:</strong>
+                {{ participante.fecha_nacimiento }}
+            </p>
+
+            <p>
+                <strong>Correo electrónico:</strong>
+                {{ participante.correo }}
+            </p>
+
+            <p>
+                <strong>Fecha de registro:</strong>
+                {{ participante.fecha_registro }}
+            </p>
+
+            <a href="{% url 'participante_list' %}">
+                Volver a la lista
+            </a>
+
+            <a href="{% url 'participante_edit' participante.id %}">
+                Editar
+            </a>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

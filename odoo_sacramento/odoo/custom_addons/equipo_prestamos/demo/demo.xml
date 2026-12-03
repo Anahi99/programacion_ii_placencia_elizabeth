@@ -1,0 +1,49 @@
+<odoo>
+    <data>
+<!--
+          <record id="object0" model="equipos_prestamos.equipos_prestamos">
+            <field name="name">Object 0</field>
+            <field name="value">0</field>
+          </record>
+
+          <record id="object1" model="equipos_prestamos.equipos_prestamos">
+            <field name="name">Object 1</field>
+            <field name="value">10</field>
+          </record>
+
+          <record id="object2" model="equipos_prestamos.equipos_prestamos">
+            <field name="name">Object 2</field>
+            <field name="value">20</field>
+          </record>
+
+          <record id="object3" model="equipos_prestamos.equipos_prestamos">
+            <field name="name">Object 3</field>
+            <field name="value">30</field>
+          </record>
+
+          <record id="object4" model="equipos_prestamos.equipos_prestamos">
+            <field name="name">Object 4</field>
+            <field name="value">40</field>
+          </record>
+-->
+        <record id="demo_grado_bautismo" model="equipo.marcas">
+            <field name="name">Nivel de Bautismo</field>
+            <field name="codigo">BAU-01</field>
+            <field name="descripcion">Grado asociado al curso de preparación para el sacramento del Bautismo.</field>
+        </record>
+
+        <record id="demo_responsable_bautismo" model="equipo.prestamos.moto">
+            <field name="name">Responsable del curso de Bautismo</field>
+            <field name="especialidad">Catequesis sacramental</field>
+        </record>
+
+        <record id="demo_curso_bautismo" model="equipo.prestamos.equipo">
+            <field name="name">Curso de Bautismo</field>
+            <field name="codigo">BAU</field>
+            <field name="descripcion">Curso de preparación para recibir el sacramento del Bautismo.</field>
+            <field name="duracion">Por definir</field>
+            <field name="grado_id" ref="demo_grado_bautismo"/>
+            <field name="instructor_id" ref="demo_responsable_bautismo"/>
+        </record>
+    </data>
+</odoo>
