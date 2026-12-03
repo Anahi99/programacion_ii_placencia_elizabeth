@@ -1,0 +1,162 @@
+<odoo>
+  <data>
+    <!-- PARTICIPANTES -->
+    <record id="view_equipo_prestamos_cliente_list" model="ir.ui.view">
+      <field name="name">equipo.prestamos.cliente.list</field>
+      <field name="model">equipo.prestamos.cliente</field>
+      <field name="arch" type="xml">
+        <list string="Participantes">
+          <field name="name"/>
+          <field name="cedula"/>
+          <field name="correo"/>
+          <field name="telefono"/>
+          <field name="fecha_inscripcion"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_equipo_prestamos_cliente_form" model="ir.ui.view">
+      <field name="name">equipo.prestamos.cliente.form</field>
+      <field name="model">equipo.prestamos.cliente</field>
+      <field name="arch" type="xml">
+        <form string="Participante">
+          <sheet>
+            <div class="oe_title">
+              <label for="name"/>
+              <h1><field name="name" placeholder="Nombre del participante"/></h1>
+            </div>
+            <group>
+              <group>
+                <field name="cedula"/>
+                <field name="telefono"/>
+              </group>
+              <group>
+                <field name="correo"/>
+                <field name="fecha_inscripcion"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Cursos inscritos">
+                <field name="cursos_ids">
+                  <list>
+                    <field name="codigo"/>
+                    <field name="name"/>
+                    <field name="grado_id"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_equipo_prestamos_cliente" model="ir.actions.act_window">
+      <field name="name">Participantes</field>
+      <field name="res_model">equipo.prestamos.cliente</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- GRADOS -->
+    <record id="view_equipo_marcas_list" model="ir.ui.view">
+      <field name="name">equipo.marcas.list</field>
+      <field name="model">equipo.marcas</field>
+      <field name="arch" type="xml">
+        <list string="Grados">
+          <field name="name"/>
+          <field name="codigo"/>
+          <field name="descripcion"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_equipo_marcas_form" model="ir.ui.view">
+      <field name="name">equipo.marcas.form</field>
+      <field name="model">equipo.marcas</field>
+      <field name="arch" type="xml">
+        <form string="Grado">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="codigo"/>
+              <field name="descripcion"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_equipo_marcas" model="ir.actions.act_window">
+      <field name="name">Grados</field>
+      <field name="res_model">equipo.marcas</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- RESPONSABLES DEL CURSO -->
+    <record id="view_equipo_prestamos_moto_list" model="ir.ui.view">
+      <field name="name">equipo.prestamos.moto.list</field>
+      <field name="model">equipo.prestamos.moto</field>
+      <field name="arch" type="xml">
+        <list string="Responsables del curso">
+          <field name="name"/>
+          <field name="cedula"/>
+          <field name="correo"/>
+          <field name="telefono"/>
+          <field name="especialidad"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_equipo_prestamos_moto_form" model="ir.ui.view">
+      <field name="name">equipo.prestamos.moto.form</field>
+      <field name="model">equipo.prestamos.moto</field>
+      <field name="arch" type="xml">
+        <form string="Responsable del curso">
+          <sheet>
+            <div class="oe_title">
+              <label for="name"/>
+              <h1><field name="name" placeholder="Nombre del responsable"/></h1>
+            </div>
+            <group>
+              <group>
+                <field name="cedula"/>
+                <field name="telefono"/>
+              </group>
+              <group>
+                <field name="correo"/>
+                <field name="especialidad"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_equipo_prestamos_moto" model="ir.actions.act_window">
+      <field name="name">Responsables del curso</field>
+      <field name="res_model">equipo.prestamos.moto</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- MENÚ PRINCIPAL -->
+    <menuitem id="menu_equipo_prestamos_root"
+              name="Cursos de Sacramento"
+              sequence="10"/>
+    <menuitem id="menu_equipo_prestamos_clientes" name="Participantes"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_cliente"
+              sequence="1"/>
+    <menuitem id="menu_equipo_prestamos_equipos" name="Cursos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_equipo"
+              sequence="10"/>
+    <menuitem id="menu_equipo_marcas" name="Grados"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_marcas"
+              sequence="20"/>
+    <menuitem id="menu_equipo_prestamos_motos" name="Responsables del curso"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_moto"
+              sequence="30"/>
+  </data>
+</odoo>

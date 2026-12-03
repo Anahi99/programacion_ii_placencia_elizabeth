@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipo_prestamos_equipo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.equipo.view.list</field>
+        <field name="model">equipo.prestamos.equipo</field>
+        <field name="arch" type="xml">
+            <list string="Cursos">
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="grado_id"/>
+                <field name="instructor_id"/>
+                <field name="duracion"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_equipo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.equipo.view.form</field>
+        <field name="model">equipo.prestamos.equipo</field>
+        <field name="arch" type="xml">
+            <form string="Curso">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Formación de Sacramento"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo"/>
+                            <field name="grado_id"/>
+                            <field name="duracion"/>
+                        </group>
+                        <group>
+                            <field name="instructor_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="descripcion"/>
+                    </group>
+                    <notebook>
+                        <page string="Participantes">
+                            <field name="participantes_ids" widget="many2many">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="cedula"/>
+                                    <field name="correo"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipo_prestamos_equipo" model="ir.actions.act_window">
+        <field name="name">Cursos</field>
+        <field name="res_model">equipo.prestamos.equipo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra el primer curso.
+            </p>
+            <p>
+                Puedes asignarle un grado, un responsable y sus participantes.
+            </p>
+        </field>
+    </record>
+</odoo>
