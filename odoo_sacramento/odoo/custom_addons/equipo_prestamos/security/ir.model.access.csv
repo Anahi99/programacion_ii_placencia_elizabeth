@@ -3,3 +3,7 @@ access_equipo_prestamos_cliente,Participante,model_equipo_prestamos_cliente,base
 access_equipo_prestamos_equipo,Curso,model_equipo_prestamos_equipo,base.group_user,1,1,1,1
 access_equipo_marcas,Grado,model_equipo_marcas,base.group_user,1,1,1,1
 access_equipo_prestamos_moto,Responsable del curso,model_equipo_prestamos_moto,base.group_user,1,1,1,1
+access_equipo_prestamos_prestamo,Préstamo de equipo,model_equipo_prestamos_prestamo,base.group_user,1,1,1,1
+access_equipo_prestamos_inventario,Equipo,model_equipo_prestamos_equipo_inventario,base.group_user,1,1,1,1
+access_equipo_prestamos_marca,Marca,model_equipo_prestamos_marca,base.group_user,1,1,1,1
+access_equipo_prestamos_categoria,Categoría,model_equipo_prestamos_categoria,base.group_user,1,1,1,1

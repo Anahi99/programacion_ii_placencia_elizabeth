@@ -8,7 +8,7 @@ class Prestamo(models.Model):
     _order = 'fecha_prestamo desc, id desc'
 
     equipo_id = fields.Many2one(
-        comodel_name='equipo.prestamos.equipo',
+        comodel_name='equipo.prestamos.equipo.inventario',
         string='Equipo',
         required=True,
         ondelete='restrict',
