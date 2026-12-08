@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-
     <!-- ① Vista de lista: cómo se ve la tabla de equipos -->
     <record id="equipo_prestamos_prestamo_view_list" model="ir.ui.view">
         <field name="name">equipo.prestamos.prestamo.view.list</field>
         <field name="model">equipo.prestamos.prestamo</field>
         <field name="arch" type="xml">
-            <list string="prestamos">
+            <list string="Préstamos de equipos">
                 <field name="equipo_id"/>
                 <field name="solicitante_id"/>
-                <field name="Fecha_prestamo"/>
-                <field name="Fecha_devolucion_prestamo"/>
+                <field name="fecha_prestamo"/>
+                <field name="fecha_devolucion_esperada"/>
+                <field name="fecha_devolucion_real"/>
                 <field name="estado"/>
             </list>
         </field>
@@ -21,21 +21,18 @@
         <field name="name">equipo.prestamos.prestamo.view.form</field>
         <field name="model">equipo.prestamos.prestamo</field>
         <field name="arch" type="xml">
-            <form string="prestamo">
+            <form string="Préstamo de equipo">
                 <sheet>
-                    <div class="oe_title">
-                        <label for="name"/>
-                        <h5>
-                            <field name="name" placeholder="Ej. HP"/>
-                        </h5>
-                    </div>
                     <group>
                         <group>
+                            <field name="equipo_id"/>
+                            <field name="solicitante_id"/>
                         </group>
                         <group>
                             <field name="fecha_prestamo"/>
                             <field name="fecha_devolucion_esperada"/>
                             <field name="fecha_devolucion_real"/>
+                            <field name="estado"/>
                         </group>
                     </group>
                 </sheet>
@@ -46,30 +43,15 @@
     <!-- ③ Acción: qué modelo abrir y con qué vistas.
          El menú ④ la referencia por este id. -->
     <record id="action_equipo_prestamos_prestamo" model="ir.actions.act_window">
-        <field name="name">prestamos</field>
+        <field name="name">Préstamos de equipo</field>
         <field name="res_model">equipo.prestamos.prestamo</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Crea tu primer prestamo para empezar a gestionar Prestamos.
-            </p>
-            <p>
-                Una prestamo permite el uso de un equipo a un usuario: ,
-                Prestamos de Equipos.
+                Registra el primer préstamo de equipo.
             </p>
         </field>
     </record>
 
-
-
-
-
-
-    <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
-    <menuitem id="menu_equipo_prestamos_prestamo"
-              name="prestamos"
-              parent="menu_equipo_prestamos_root"
-              action="action_equipo_prestamos_prestamo"
-              sequence="10"/>
-
+    <!-- Menú administrado por equipos_app_views.xml -->
 </odoo>

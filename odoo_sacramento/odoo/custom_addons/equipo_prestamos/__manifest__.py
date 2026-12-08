@@ -21,6 +21,8 @@
         'security/ir.model.access.csv',
         'views/equipo_views.xml',
         'views/views.xml',
+        'views/prestamo_view.xml',
+        'views/equipos_app_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

@@ -45,5 +45,13 @@
             <field name="grado_id" ref="demo_grado_bautismo"/>
             <field name="instructor_id" ref="demo_responsable_bautismo"/>
         </record>
+        <record id="demo_marca_hp" model="equipo.prestamos.marca"><field name="name">HP</field></record>
+        <record id="demo_marca_lenovo" model="equipo.prestamos.marca"><field name="name">Lenovo</field></record>
+        <record id="demo_categoria_laptop" model="equipo.prestamos.categoria"><field name="name">Laptop</field></record>
+        <record id="demo_categoria_impresora" model="equipo.prestamos.categoria"><field name="name">Impresora</field></record>
+        <record id="demo_categoria_monitor" model="equipo.prestamos.categoria"><field name="name">Monitor</field></record>
+        <record id="demo_equipo_001" model="equipo.prestamos.equipo.inventario"><field name="codigo">EQ-001</field><field name="name">IMPRESORA INYECCIÓN DE TINTA</field><field name="categoria_id" ref="demo_categoria_impresora"/><field name="marca_id" ref="demo_marca_hp"/><field name="estado">prestado</field></record>
+        <record id="demo_equipo_002" model="equipo.prestamos.equipo.inventario"><field name="codigo">EQ-002</field><field name="name">MONITOR LG 32 PULGADAS</field><field name="categoria_id" ref="demo_categoria_monitor"/><field name="estado">prestado</field></record>
+        <record id="demo_equipo_003" model="equipo.prestamos.equipo.inventario"><field name="codigo">EQ-003</field><field name="name">LAPTOP AI</field><field name="categoria_id" ref="demo_categoria_laptop"/><field name="estado">prestado</field></record>
     </data>
 </odoo>

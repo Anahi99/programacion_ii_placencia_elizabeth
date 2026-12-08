@@ -2,3 +2,10 @@ from . import participante
 from . import curso
 from . import grado
 from . import representante
+from . import etiqueta
+from . import ano_electivo
+from . import calificaciones
+from . import marca
+from . import categoria
+from . import equipo
+from . import prestamo
