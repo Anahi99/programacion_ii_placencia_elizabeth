@@ -1,0 +1,158 @@
+#Instancia de modelo
+Etiqueta = env['equipo.prestamos.etiqueta']
+
+#recuperar datos de la base de datos
+etiquetas=Etiqueta.search([])
+
+#imprimir ids
+etiquetas
+
+etiquetas.ids
+
+#Ver lista de un campo especifico 
+etiquetas.mapped('name')
+
+#tamaño de un arreglo de modelos
+len(arreglo)
+len(etiquetas)
+
+#Filtrar datos de base de datos 
+equipos.filtered(lambda e: e.estado == 'disponible')
+
+#ordenar por un campo
+#Borrar cachè de shell
+env.cr.rollback()
+env. invalidate_all () #luego volver a montar los modelos y consultar la base de datos
+
+#------------------------------------------------------------------#
+#para hacer grupos con la base de datos
+a =Equipo.browse([1,2,3])
+b =Equipo.browse([2,3])
+
+#union
+a | b
+#interseccion 
+a & b
+#difernecia
+a - b
+
+#recorrer un recordset
+
+for prestamo in env['equipo.prestamos.prestamo'].browse (self.ids):
+print ('prestamo equipo'+prestamo. equipo id. name)
+
+Equipo=env[ 'equipo. prestamos. equipos'] equipos=Equipo. search ([])
+for equipo in equipos:
+        print ("Nombre del equipo: "+equipo. name)
+            if (equipo.marca_id);
+        print ("marca: "*equipo.marca_id.name)
+
+# Contexto usuario
+env.user.name
+
+# Consulta de grupos de Usuarios
+env.ref("base.group_user")
+
+# Consulta de contexto
+env.context
+{"lang": "en_US", "tz": "Europe/Brussels", "uid": 1}
+
+# sudo - privilegios elevados
+env['equipo.prestamos.prestamo'].sudo().search_count([])
+
+#consulta
+for equipo in equipos:
+...     print("Equipo nombre:", equipo.name)
+...     print("Equipo codigo:", equipo.codigo)
+... 
+Equipo nombre: IMPRESORA INYECCIÓN DE TINTA
+Equipo codigo: EQ-001
+Equipo nombre: MONITOR LG 32 PULGADAS
+Equipo codigo: EQ-002
+Equipo nombre: LAPTOP AI
+Equipo codigo: EQ-003
+
+#consulta2
+
+>>> for equipo in Equipo.search([], order='name desc', limit=4, offset=0):
+...     print("nombre equipo : ", equipo.name)
+... 
+nombre equipo :  MONITOR LG 32 PULGADAS
+nombre equipo :  LAPTOP AI
+nombre equipo :  IMPRESORA INYECCIÓN DE TINTA
+
+#consulta 3
+contar_equipos = Equipo.search_count([])
+>>> print("cantidad equipos", contar_equipos)
+cantidad equipos 3
+
+>>> cantidad_equipos_disponibles = Equipo.search_count([('estado', '=', 'disponible')])
+>>> print( "cantidad de equipos disponibles :", cantidad_equipos_disponibles)
+cantidad de equipos disponibles : 0
+
+cantidad_equipos_mantenimiento = Equipo.search_count([('estado', '=', 'mantenimiento')])
+>>> print( "cantidad de equipos en mantenimientos :", cantidad_equipos_mantenimiento)
+cantidad de equipos en mantenimientos : 0
+
+#DOMINIOS DE RANGO
+>>> Equipo.search_count([('estado', '=', 'disponible')])
+3
+
+>>> Equipo.search_count([('estado', '!=', 'disponible')])
+4
+
+>>> Equipo.search_count([('estado', 'in', ['disponible', 'mantenimiento'])])
+4
+
+>>> Equipo.search_count([
+...     ('estado', 'not in', ['disponible', 'mantenimiento'])
+... ])
+3
+
+
+>>> Equipo.search_count([('name', 'like', 'MONI')])#solo mayuscula
+1 
+>>> Equipo.search_count([('name', 'not like', 'MONI')])
+6
+>>> Equipo.search_count([('name', 'ilike', 'moni')])
+2
+>>> Equipo.search_count([('name', 'not ilike', 'MONI')])
+5
+
+
+>>> equipos=Equipo.search_count([('id','>=', 3)])
+>>> equipos
+2
+
+>>> equipos=Equipo.search_count([('id','>', 3)])
+>>> equipos
+1
+
+>>> equipos=Equipo.search_count([('id','<=', 3)])
+>>> equipos
+3
+>>> equipos=Equipo.search_count([('id','<', 3)])
+>>> equipos
+2
+
+
+>>> equipos=Equipo.search(['|',('estado','=','disponible'),('categoria','=','impresora')])
+>>> equipo
+equipo.prestamos.equipo(2,)
+
+>>> equipos=Equipo.search(['|',('estado','=','disponible'),('categoria','=','laptoop')])
+>>> equipos
+equipo.prestamos.equipo()
+
+def dominio_equipos(categoria=None, solo_disponibles=False):
+    filtro = []
+    if categoria:
+        filtro.append(('categoria', '=', categoria))
+    if solo_disponibles:
+        filtro.append(('estado', '=', 'disponible'))
+    return env['equipo.prestamos.equipo'].search(filtro)
+
+
+>>> equipos=dominio_equipos('Laptop')
+>>> equipos
+equipo.prestamos.equipo()

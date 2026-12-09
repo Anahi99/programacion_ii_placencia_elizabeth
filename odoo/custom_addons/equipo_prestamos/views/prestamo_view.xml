@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lista de préstamos: mantiene el estilo de lista de la vista Equipos. -->
+    <record id="equipo_prestamos_prestamo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.prestamo.view.list</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <list string="Préstamos">
+                <field name="codigo_equipo" string="Código de inventario"/>
+                <field name="equipo_id" string="Equipo"/>
+                <field name="solicitante_id" string="Solicitante"/>
+                <field name="fecha_prestamo" string="Fecha de préstamo"/>
+                <field name="fecha_devolucion_esperada" string="Devolución esperada"/>
+                <field name="fecha_devolucion_real" string="Devolución real" optional="show"/>
+                <field name="estado" widget="badge"
+                       decoration-success="estado == 'devuelto'"
+                       decoration-warning="estado == 'activo'"
+                       decoration-danger="estado == 'atrasado'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Formulario de registro y edición del préstamo. -->
+    <record id="equipo_prestamos_prestamo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.prestamo.view.form</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <form string="Préstamo de equipo">
+                <sheet>
+                    <group>
+                        <group string="Información del préstamo">
+                            <field name="equipo_id"/>
+                            <field name="codigo_equipo"/>
+                            <field name="solicitante_id"/>
+                            <field name="estado" widget="badge"/>
+                        </group>
+                        <group string="Fechas">
+                            <field name="fecha_prestamo"/>
+                            <field name="fecha_devolucion_esperada"/>
+                            <field name="fecha_devolucion_real"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción utilizada por el menú Préstamos. -->
+    <record id="action_equipo_prestamos_prestamo" model="ir.actions.act_window">
+        <field name="name">Préstamos</field>
+        <field name="res_model">equipo.prestamos.prestamo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra el primer préstamo de equipo.
+            </p>
+        </field>
+    </record>
+</odoo>
