@@ -277,3 +277,95 @@ Calificacion._read_group(
 
 # Confirmar los cambios de la transacción en la base de datos
 env.cr.commit()
+
+#-----------------------------------------------------------------------------------------------------------------------------------------------#
+ resultado = env['equipo.prestamos.prestamo']._read_group(    domain=[('estado', '!=', 'devuelto')],    groupby=['solicitante_id', 'fecha_prestamo:month'],    aggregates=['id:count'])
+>>> resultado
+[(res.partner(36,), datetime.date(2026, 12, 1), 1)]
+
+>>> contador = env['equipo.prestamos.prestamo']._read_group(
+...     domain=[('estado', '!=', 'devuelto')],
+...     groupby=['solicitante_id', 'fecha_prestamo:month'],
+...     aggregates=['id:count'],
+... )
+>>> contador
+[(res.partner(36,), datetime.date(2026, 12, 1), 1)]
+>>> 
+
+
+
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:sum'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:avg'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:min','dias_atraso:min'])
+
+>>> Prestamo = env['equipo.prestamos.prestamo']
+>>> 'dias_atraso' in Prestamo._fields
+True
+>>> Prestamo._read_group(
+...     domain=[('estado', '!=', 'devuelto')],
+...     groupby=['solicitante_id', 'fecha_prestamo:month'],
+...     aggregates=['id:count'],
+... )
+[(res.partner(1,), datetime.date(2026, 12, 1), 1), (res.partner(2,), datetime.date(2026, 12, 1), 1), (res.partner(6,), datetime.date(2026, 12, 1), 1)]
+>>> Prestamo._read_group(
+...     domain=[],
+...     groupby=[],
+...     aggregates=['dias_atraso:sum'],
+... )
+[(0,)]
+>>> 
+>>> Prestamo._read_group(
+...     domain=[],
+...     groupby=[],
+...     aggregates=['dias_atraso:avg'],
+... )
+[(0.0,)]
+>>> 
+>>> Prestamo._read_group(
+...     domain=[],
+...     groupby=[],
+...     aggregates=['dias_atraso:min'],
+... )
+[(0,)]
+>>> 
+>>> Prestamo._read_group(
+...     domain=[],
+...     groupby=[],
+...     aggregates=['dias_atraso:max'],
+... )
+[(0,)]
+>>>
+
+exec(open('/home/alumnos/Documents/programacion_ii_placencia_elizabeth/odoo/custom_addons/equipo_prestamos/scripts/1_contar_equipos.py').read())
+Equipos: 1
+Préstamos: 1
+Préstamos activos: 1
+
+>>> exec(open('/home/alumnos/Documents/programacion_ii_placencia_elizabeth/odoo/custom_addons/equipo_prestamos/scripts/2_listar_equipos.py').read())
+8 equipos registrados
+
+Disponible (5)
+  EQ-001 - IMPRESORA INYECCIÓN DE TINTA
+  EQ004 - Impresora Canon
+  EQ006 - Mouse inalámbrico
+  EQ007 - Monitor Samsung
+  MON4655 - MONITOR 24K
+___===___
+Prestado (1)
+  EQ-003 - LAPTOP AI
+___===___
+Mantenimiento (2)
+  EQ-002 - MONITOR LG 32 PULGADAS
+  EQ005 - Teclado Logitech
+___===___
+>>> 
+>>> exec(open('/home/alumnos/Documents/programacion_ii_placencia_elizabeth/odoo/custom_addons/equipo_prestamos/scripts/3_poblar_equipos.py').read())
+EQ-010: creado
+EQ-011: creado
+EQ-012: creado
+EQ-013: creado
+EQ-014: creado
+
+5 equipos nuevos.
+Total en la base de datos: 13
+>>> 
