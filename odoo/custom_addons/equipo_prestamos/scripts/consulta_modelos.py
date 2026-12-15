@@ -156,3 +156,124 @@ def dominio_equipos(categoria=None, solo_disponibles=False):
 >>> equipos=dominio_equipos('Laptop')
 >>> equipos
 equipo.prestamos.equipo()
+
+#------------------------------------------------------------------#
+# Clase 12-09-2026 - Curso de Sacramento
+# Consultas y operaciones con cursos, participantes, etiquetas y calificaciones
+
+# Modelos del sistema de cursos de Sacramento
+Curso = env['equipo.prestamos.equipo']
+Participante = env['equipo.prestamos.cliente']
+Grado = env['equipo.marcas']
+Representante = env['equipo.prestamos.moto']
+Etiqueta = env['equipo.prestamos.etiqueta']
+Calificacion = env['equipo.prestamos.calificacion']
+AnoElectivo = env['equipo.prestamos.ano.electivo']
+
+# Contexto usuario
+env.user.name
+
+# Consulta de grupos de usuarios
+env.ref("base.group_user")
+
+# Consulta de contexto
+env.context
+
+# sudo - privilegios elevados
+Participante.sudo().search_count([])
+
+# Consultas de cursos
+Curso.search([])
+
+Curso.search([('name', '=', 'Primera Comunión')])
+
+Curso.search([
+    ('name', '=', 'Primera Comunión'),
+    ('codigo', '=', 'CUR-001')
+])
+
+for curso in Curso.search([]):
+    print("Curso nombre", curso.name)
+    print("Curso codigo", curso.codigo)
+
+# Consultas de participantes
+Participante.search([])
+
+Participante.search([('name', '=', 'Juan Pérez')])
+
+Participante.search_count([])
+
+# Búsquedas de texto: like distingue mayúsculas; ilike no distingue mayúsculas
+Participante.search_count([('name', 'like', 'juan')])
+Participante.search_count([('name', 'like', 'JUAN')])
+Participante.search_count([('name', 'ilike', 'juan')])
+Participante.search_count([('name', 'not ilike', 'juan')])
+Participante.search_count([('name', 'not like', 'juan')])
+
+# Consultas por rango de identificadores
+Participante.search_count([('id', '>=', 3)])
+Participante.search_count([('id', '<=', 3)])
+Participante.search_count([('id', '<', 3)])
+Participante.search_count([('id', '>', 3)])
+
+# Operador OR: participantes con uno u otro nombre
+Participante.search([
+    '|',
+    ('name', 'ilike', 'Juan'),
+    ('name', 'ilike', 'María'),
+])
+
+# Dominio dinámico para consultar cursos
+def dominio_cursos(nombre=None, codigo=None):
+    filtro = []
+
+    if nombre:
+        filtro.append(('name', 'ilike', nombre))
+
+    if codigo:
+        filtro.append(('codigo', '=', codigo))
+
+    return Curso.search(filtro)
+
+# Crear etiquetas para clasificar cursos
+Etiqueta.create([
+    {
+        'name': 'Primera Comunión',
+        'codigo': 'SAC001',
+        'descripcion': 'Curso de preparación para la Primera Comunión',
+    },
+    {
+        'name': 'Confirmación',
+        'codigo': 'SAC002',
+        'descripcion': 'Curso de preparación para la Confirmación',
+    },
+])
+
+# Actualizar el nombre de un curso usando su código
+Curso.search([('codigo', '=', 'CUR-001')]).write({
+    'name': 'Preparación para la Primera Comunión'
+})
+
+# Curso no tiene un campo de relacion con etiquetas; estas se crean por separado.
+
+# Buscar y verificar una etiqueta antes de eliminarla.
+etiqueta_para_eliminar = Etiqueta.search([('codigo', '=', 'SAC002')], limit=1)
+etiqueta_para_eliminar
+# Descomentar solo despues de verificar el registro:
+# etiqueta_para_eliminar.unlink()
+
+# Buscar y leer campos específicos; devuelve una lista de diccionarios
+Participante.search_read(
+    [],
+    ['name', 'cedula', 'correo', 'telefono', 'fecha_inscripcion'],
+)
+
+# Consulta para Odoo shell; el modulo no incluye menu ni vista de calificaciones.
+Calificacion._read_group(
+    domain=[],
+    groupby=['ano_electivo_id'],
+    aggregates=['id:count'],
+)
+
+# Confirmar los cambios de la transacción en la base de datos
+env.cr.commit()
