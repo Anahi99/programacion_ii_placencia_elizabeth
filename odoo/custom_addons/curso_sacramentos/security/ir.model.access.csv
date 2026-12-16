@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sacramentos_curso,Curso de sacramento,model_sacramentos_curso,base.group_user,1,1,1,1
+access_sacramentos_inscripcion,Inscripción,model_sacramentos_inscripcion,base.group_user,1,1,1,1
